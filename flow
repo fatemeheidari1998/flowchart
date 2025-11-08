@@ -1,0 +1,131 @@
+<mxfile>
+  <diagram name="جابجایی انبار">
+    <mxGraphModel>
+      <root>
+        <!-- شروع -->
+        <object label="شروع جابجایی انبار\n19 آبان" id="start">
+          <mxCell style="ellipse;whiteSpace=wrap;" vertex="1" parent="1">
+            <mxGeometry x="400" y="50" width="140" height="60"/>
+          </mxCell>
+        </object>
+
+        <!-- تست آزمایشی -->
+        <object label="تست فیچر روی چند Category\n19 آبان" id="test">
+          <mxCell style="rounded=1;whiteSpace=wrap;" vertex="1" parent="1">
+            <mxGeometry x="380" y="150" width="180" height="60"/>
+          </mxCell>
+        </object>
+
+        <!-- تصمیم تست -->
+        <object label="تست موفق؟" id="decision1">
+          <mxCell style="rhombus;whiteSpace=wrap;" vertex="1" parent="1">
+            <mxGeometry x="400" y="250" width="120" height="80"/>
+          </mxCell>
+        </object>
+
+        <!-- رفع باگ -->
+        <object label="رفع باگ توسط تیم فنی" id="bugfix">
+          <mxCell style="rounded=1;whiteSpace=wrap;" vertex="1" parent="1">
+            <mxGeometry x="550" y="260" width="160" height="60"/>
+          </mxCell>
+        </object>
+
+        <!-- جمع‌آوری کال‌شن -->
+        <object label="جمع‌آوری کال‌شن‌های باز\n1 ساعت قبل آپدیت" id="collect">
+          <mxCell style="rounded=1;whiteSpace=wrap;" vertex="1" parent="1">
+            <mxGeometry x="360" y="380" width="200" height="70"/>
+          </mxCell>
+        </object>
+
+        <!-- تصمیم جمع‌آوری -->
+        <object label="همه جمع شد؟" id="decision2">
+          <mxCell style="rhombus;whiteSpace=wrap;" vertex="1" parent="1">
+            <mxGeometry x="400" y="490" width="120" height="80"/>
+          </mxCell>
+        </object>
+
+        <!-- هشدار -->
+        <object label="ارسال هشدار به مدیر" id="alert">
+          <mxCell style="shape=parallelogram;whiteSpace=wrap;" vertex="1" parent="1">
+            <mxGeometry x="550" y="500" width="160" height="60"/>
+          </mxCell>
+        </object>
+
+        <!-- آپدیت -->
+        <object label="انتشار فیچر تخصیص انبار\n21 آبان" id="update">
+          <mxCell style="rounded=1;whiteSpace=wrap;" vertex="1" parent="1">
+            <mxGeometry x="380" y="610" width="180" height="70"/>
+          </mxCell>
+        </object>
+
+        <!-- Migration -->
+        <object label="اجرای Migration سفارشات\n(در انتظار تأمین‌کننده / MidSize)" id="migration">
+          <mxCell style="rounded=1;whiteSpace=wrap;" vertex="1" parent="1">
+            <mxGeometry x="350" y="720" width="220" height="70"/>
+          </mxCell>
+        </object>
+
+        <!-- لیست -->
+        <object label="ارسال لیست Migration به عملیات" id="list">
+          <mxCell style="shape=parallelogram;whiteSpace=wrap;" vertex="1" parent="1">
+            <mxGeometry x="620" y="730" width="180" height="60"/>
+          </mxCell>
+        </object>
+
+        <!-- جابجایی فیزیکی -->
+        <object label="جابجایی MidSize به احمدآباد مستوفی\n22-23 آبان" id="move">
+          <mxCell style="rounded=1;whiteSpace=wrap;" vertex="1" parent="1">
+            <mxGeometry x="360" y="830" width="200" height="70"/>
+          </mxCell>
+        </object>
+
+        <!-- موجودی‌گیری -->
+        <object label="موجودی‌گیری مبدا و مقصد" id="inventory">
+          <mxCell style="rounded=1;whiteSpace=wrap;" vertex="1" parent="1">
+            <mxGeometry x="380" y="930" width="180" height="60"/>
+          </mxCell>
+        </object>
+
+        <!-- قطع پذیرش -->
+        <object label="قطع پذیرش در اتحاد\nهمه ورودی → احمدآباد\n24 آبان" id="cutoff">
+          <mxCell style="rounded=1;whiteSpace=wrap;" vertex="1" parent="1">
+            <mxGeometry x="350" y="1030" width="220" height="80"/>
+          </mxCell>
+        </object>
+
+        <!-- اطلاع‌رسانی -->
+        <object label="اطلاع به سلرها و تأمین‌کنندگان" id="notify">
+          <mxCell style="shape=parallelogram;whiteSpace=wrap;" vertex="1" parent="1">
+            <mxGeometry x="620" y="1050" width="180" height="60"/>
+          </mxCell>
+        </object>
+
+        <!-- پایان -->
+        <object label="جابجایی انبار تکمیل شد" id="end">
+          <mxCell style="ellipse;whiteSpace=wrap;" vertex="1" parent="1">
+            <mxGeometry x="400" y="1180" width="140" height="60"/>
+          </mxCell>
+        </object>
+
+        <!-- اتصالات (Arrows) -->
+        <mxCell edge="1" source="start" target="test"/>
+        <mxCell edge="1" source="test" target="decision1"/>
+        <mxCell edge="1" source="decision1" target="collect" value="بله"/>
+        <mxCell edge="1" source="decision1" target="bugfix" value="خیر"/>
+        <mxCell edge="1" source="bugfix" target="test"/>
+        <mxCell edge="1" source="collect" target="decision2"/>
+        <mxCell edge="1" source="decision2" target="update" value="بله"/>
+        <mxCell edge="1" source="decision2" target="alert" value="خیر"/>
+        <mxCell edge="1" source="alert" target="collect"/>
+        <mxCell edge="1" source="update" target="migration"/>
+        <mxCell edge="1" source="migration" target="list"/>
+        <mxCell edge="1" source="migration" target="move"/>
+        <mxCell edge="1" source="move" target="inventory"/>
+        <mxCell edge="1" source="inventory" target="cutoff"/>
+        <mxCell edge="1" source="cutoff" target="notify"/>
+        <mxCell edge="1" source="notify" target="end"/>
+        <mxCell edge="1" source="cutoff" target="end"/>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
